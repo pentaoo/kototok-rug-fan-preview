@@ -5,6 +5,7 @@
   const controls = section.querySelector('.rug-fan__controls');
   const skip = section.querySelector('.rug-fan__skip');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const centerStart = (31 - 1) / 24;
   const rowTime = (142 - 1) / 24;
   let focusOnArrival = false;
 
@@ -41,7 +42,7 @@
         const time = target.currentTime;
         // Hold both the poster and video against the viewport edge until the
         // lower edge of the rug is inside the source frame.
-        const center = ease((time - 1.17) / 1.12);
+        const center = ease((time - centerStart) / 1.04);
         section.style.setProperty('--fan-media-y', `${100 - 50 * center}%`);
         section.style.setProperty('--fan-intro-opacity', String(1 - ease((time - 0.43) / 0.8)));
         showPicker(time >= rowTime);
