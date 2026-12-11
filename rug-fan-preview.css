@@ -28,8 +28,7 @@ body { margin: 0; }
   align-items: center;
   height: 66px;
   padding-inline: clamp(18px, 4vw, 72px);
-  border-block-end: 1px solid var(--line);
-  background: var(--paper);
+  pointer-events: none;
 }
 
 .fan-brand {
@@ -37,6 +36,7 @@ body { margin: 0; }
   font: 700 30px/1 Kototok, Arial, sans-serif;
   letter-spacing: -.065em;
   text-decoration: none;
+  pointer-events: auto;
 }
 
 .fan-brand span { margin-inline-start: 4px; font-size: .82em; }

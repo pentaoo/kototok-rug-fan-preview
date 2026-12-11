@@ -1,7 +1,6 @@
 (() => {
   const section = document.querySelector('.rug-fan');
   const picker = section.querySelector('.rug-fan__picker');
-  const title = section.querySelector('.rug-fan__intro :is(h1, h2)');
   const still = section.querySelector('.rug-fan__still');
   const controls = section.querySelector('.rug-fan__controls');
   const skip = section.querySelector('.rug-fan__skip');
@@ -10,7 +9,10 @@
   let focusOnArrival = false;
 
   function showPicker(visible) {
-    if (!visible && picker.contains(document.activeElement)) title.focus({ preventScroll: true });
+    if (!visible) {
+      controls.hidden = false;
+      if (picker.contains(document.activeElement)) skip.focus({ preventScroll: true });
+    }
     picker.inert = !visible;
     picker.setAttribute('aria-hidden', String(!visible));
     if (visible && (focusOnArrival || document.activeElement === skip)) {
@@ -19,6 +21,11 @@
       choice.focus({ preventScroll: true });
     }
     controls.hidden = visible;
+  }
+
+  function ease(t) {
+    const value = Math.max(0, Math.min(1, t));
+    return value * value * (3 - 2 * value);
   }
 
   function showStill() {
@@ -31,7 +38,13 @@
     section.addEventListener('sv:error', showStill, { once: true });
     const sync = ({ target }) => {
       if (target.matches('video') && !section.classList.contains('sv-static')) {
-        showPicker(target.currentTime >= rowTime);
+        const time = target.currentTime;
+        // Hold both the poster and video against the viewport edge until the
+        // lower edge of the rug is inside the source frame.
+        const center = ease((time - 1.17) / 1.12);
+        section.style.setProperty('--fan-media-y', `${100 - 50 * center}%`);
+        section.style.setProperty('--fan-intro-opacity', String(1 - ease((time - 0.43) / 0.8)));
+        showPicker(time >= rowTime);
       }
     };
     section.addEventListener('loadeddata', sync, true);
