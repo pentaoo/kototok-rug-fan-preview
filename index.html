@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf9f2">
+  <meta name="description" content="Ковёр Кототок в четырёх цветах. Прокрутите страницу, чтобы раскрыть веер.">
+  <title>Четыре цвета Кототока</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/kototok/favicon.svg">
+  <link rel="stylesheet" href="./vendor/scroll-video/scroll-video.css">
+  <link rel="stylesheet" href="./rug-fan.css">
+  <script src="./vendor/scroll-video/scroll-video.js" defer></script>
+  <script src="./src/rug-fan.js" defer></script>
+  <link rel="stylesheet" href="./rug-fan-preview.css">
+</head>
+<body class="rug-fan-preview">
+  <header class="fan-masthead">
+    <a class="fan-brand" href="#rug" aria-label="Кототок — в начало">кототок<span aria-hidden="true">✳</span></a>
+  </header>
+  <main>
+<section class="rug-fan sv sv-static" id="rug" aria-labelledby="rug-title"
+  data-sv-init="manual" data-alpha="stacked" data-length="304" data-fit="contain" data-smooth="1" data-reduced="static"
+  data-src="./assets/kototok/rug-fan/clip.mp4" data-src-mobile="./assets/kototok/rug-fan/clip-m.mp4"
+  data-poster="./assets/kototok/rug-fan/clip.png" data-poster-mobile="./assets/kototok/rug-fan/clip-m.png">
+  <div class="rug-fan__sticky sv-sticky">
+    <div class="rug-fan__intro">
+      <h1 id="rug-title" tabindex="-1">Четыре цвета Кототока</h1>
+      <p>Выберите оттенок для своего ковра.</p>
+    </div>
+    <div class="rug-fan__stage sv-frame">
+      <img class="rug-fan__still" src="./assets/kototok/rug-fan/end.png" width="1440" height="810"
+        loading="lazy" decoding="async" alt="Четыре ковра в ряд: тёплый молочный, клевер, лаванда и чёрный">
+      <fieldset class="rug-fan__picker">
+        <legend>Цвет ковра</legend>
+        <div class="rug-fan__options">
+          <label class="rug-fan__choice">
+            <input type="radio" name="rug-fan-color" value="milk">
+            <span class="rug-fan__chip" style="--swatch:#e6d3b2" aria-hidden="true"></span>
+            <span>Тёплый молочный</span>
+          </label>
+          <label class="rug-fan__choice">
+            <input type="radio" name="rug-fan-color" value="clover">
+            <span class="rug-fan__chip" style="--swatch:#748d52" aria-hidden="true"></span>
+            <span>Клевер</span>
+          </label>
+          <label class="rug-fan__choice">
+            <input type="radio" name="rug-fan-color" value="lavender" checked>
+            <span class="rug-fan__chip" style="--swatch:#9d7bbf" aria-hidden="true"></span>
+            <span>Лаванда</span>
+          </label>
+          <label class="rug-fan__choice">
+            <input type="radio" name="rug-fan-color" value="black">
+            <span class="rug-fan__chip" style="--swatch:#242128" aria-hidden="true"></span>
+            <span>Чёрный</span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="rug-fan__controls" hidden>
+      <span>Прокрутите, чтобы раскрыть веер</span>
+      <button class="rug-fan__skip" type="button">К выбору цвета <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+</section>
+  </main>
+</body>
+</html>

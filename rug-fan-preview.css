@@ -1,0 +1,53 @@
+@font-face {
+  font-family: Kototok;
+  src: url('./assets/HSESans-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #1a1c21;
+  --paper: #fbf9f2;
+  --line: #1a1c2129;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.5 Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.rug-fan-preview .rug-fan { --fan-header: 66px; }
+
+.fan-masthead {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  height: 66px;
+  padding-inline: clamp(18px, 4vw, 72px);
+  border-block-end: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.fan-brand {
+  color: inherit;
+  font: 700 30px/1 Kototok, Arial, sans-serif;
+  letter-spacing: -.065em;
+  text-decoration: none;
+}
+
+.fan-brand span { margin-inline-start: 4px; font-size: .82em; }
+
+:where(a, button):focus-visible {
+  outline: 2px solid #5843bd;
+  outline-offset: 4px;
+}
+
+@media (max-height: 450px) and (orientation: landscape) {
+  .rug-fan-preview .rug-fan { --fan-header: 46px; }
+  .fan-masthead { height: 46px; }
+  .fan-brand { font-size: 24px; }
+}

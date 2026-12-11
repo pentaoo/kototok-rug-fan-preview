@@ -1,0 +1,194 @@
+.rug-fan {
+  --fan-ink: var(--ink, #1a1c21);
+  --fan-paper: var(--paper, #fbf9f2);
+  --fan-muted: #625e65;
+  --fan-gutter: var(--gutter, clamp(18px, 4vw, 72px));
+  border-block-start: 1px solid var(--line, #1a1c2129);
+  color: var(--fan-ink);
+  background: var(--fan-paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+.rug-fan .rug-fan__sticky {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 44px;
+  gap: clamp(8px, 2svh, 22px);
+  height: 100svh;
+  padding: calc(var(--fan-header, 0px) + clamp(14px, 2.8svh, 36px)) var(--fan-gutter) clamp(6px, 1.8svh, 24px);
+}
+
+.rug-fan__intro,
+.rug-fan__stage,
+.rug-fan__controls {
+  width: min(100%, 1176px);
+  margin-inline: auto;
+}
+
+.rug-fan__intro { text-align: center; }
+
+.rug-fan__intro :is(h1, h2) {
+  margin: 0;
+  font: 700 clamp(38px, 6vw, 83px)/.98 Kototok, Arial, sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.rug-fan__intro p {
+  margin: 10px 0 0;
+  color: var(--fan-muted);
+  font-size: clamp(14px, 1.6vw, 17px);
+  text-wrap: pretty;
+}
+
+.rug-fan__stage {
+  position: relative;
+  min-height: 0;
+  isolation: isolate;
+  container-type: size;
+}
+
+.rug-fan__stage .sv-media,
+.rug-fan__still {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 0;
+  transition: none;
+}
+
+.rug-fan__still[hidden] { display: none; }
+
+.rug-fan__picker {
+  /* Match the four centers in the contained video frame. */
+  --frame-width: min(100cqw, 177.7778cqh);
+  --frame-height: min(100cqh, 56.25cqw);
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 50%;
+  inset-block-start: calc(50% + var(--frame-height) * .16);
+  inline-size: calc(var(--frame-width) * .848);
+  min-inline-size: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  transform: translateX(-50%);
+  transition: opacity 160ms ease-out, transform 180ms ease-out;
+}
+
+.rug-fan__picker[inert] {
+  opacity: 0;
+  transform: translate(-50%, 5px);
+}
+
+.rug-fan__picker legend,
+.rug-fan__choice input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.rug-fan__options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rug-fan__choice {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 7px;
+  min-block-size: 44px;
+  padding: 4px 2px;
+  text-align: center;
+  font-size: clamp(11px, 2.8vw, 15px);
+  font-weight: 550;
+  line-height: 1.2;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+.rug-fan__chip {
+  inline-size: clamp(17px, 4vw, 22px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--swatch);
+  border: 1px solid rgb(0 0 0 / 15%);
+  transition: scale 130ms ease-out;
+}
+
+.rug-fan__choice input:checked + .rug-fan__chip {
+  box-shadow: 0 0 0 2px var(--fan-paper), 0 0 0 3px var(--fan-ink);
+}
+
+.rug-fan__choice input:focus-visible + .rug-fan__chip {
+  outline: 2px solid #5843bd;
+  outline-offset: 5px;
+}
+
+.rug-fan__choice:active .rug-fan__chip { scale: .96; }
+
+.rug-fan__controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-block-start: 1px solid var(--line, #1a1c2129);
+  color: var(--fan-muted);
+  font-size: clamp(12px, 2.3vw, 14px);
+}
+
+.rug-fan__controls[hidden] { visibility: hidden; }
+
+.rug-fan__skip {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  color: var(--fan-ink);
+  background: transparent;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.rug-fan.sv-static { height: auto; }
+
+.rug-fan.sv-static .rug-fan__sticky {
+  position: static;
+  height: auto;
+  grid-template-rows: auto auto;
+  overflow: visible;
+  padding-block-end: 32px;
+}
+
+.rug-fan.sv-static .rug-fan__stage { aspect-ratio: 16 / 9; }
+.rug-fan.sv-static .sv-media,
+.rug-fan.sv-static .rug-fan__controls { display: none; }
+
+@media (orientation: portrait) and (max-width: 700px) {
+  .rug-fan .rug-fan__sticky {
+    grid-template-rows: auto auto 44px;
+    align-content: center;
+    row-gap: 22px;
+  }
+
+  .rug-fan__stage { aspect-ratio: 16 / 9; }
+}
+
+@media (max-height: 450px) and (orientation: landscape) {
+  .rug-fan__intro :is(h1, h2) { font-size: clamp(26px, 7svh, 44px); }
+  .rug-fan__intro p { display: none; }
+  .rug-fan .rug-fan__sticky { padding-block-start: calc(var(--fan-header, 0px) + 8px); }
+  .rug-fan__picker { inset-block-start: calc(50% + var(--frame-height) * .14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rug-fan__picker, .rug-fan__chip { transition: none; }
+}
