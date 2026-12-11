@@ -196,7 +196,9 @@
       gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));
       gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, 'precision highp float;varying vec2 uv;uniform sampler2D t;uniform float e;' +
         'void main(){vec3 col=texture2D(t,vec2(uv.x,clamp(uv.y*.5,e,.5-e))).rgb;' +
-        'float a=texture2D(t,vec2(uv.x,clamp(.5+uv.y*.5,.5+e,1.-e))).r;gl_FragColor=vec4(col*a,a);}'));
+        'float a=texture2D(t,vec2(uv.x,clamp(.5+uv.y*.5,.5+e,1.-e))).r;' +
+        // Suppress faint codec ringing in the first few rows next to the packed seam.
+        'a*=mix(smoothstep(0.,16.*e,uv.y),1.,smoothstep(.38,.51,a));gl_FragColor=vec4(col*a,a);}'));
       gl.linkProgram(pr);
       if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
       gl.useProgram(pr);
